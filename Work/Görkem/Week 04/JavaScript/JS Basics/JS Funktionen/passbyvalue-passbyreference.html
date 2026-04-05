@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Funktion</title>
+    <link rel="stylesheet" href="../../mainstyle.css">
+    <link rel="stylesheet" href="../../../../../../Kurs/common.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="../../../../../../Kurs/common.js"></script>
+</head>
+
+<body>
+
+</body>
+<script>
+
+
+let obj = { value: 10 };
+
+function increase(obj) {
+    obj.value++;  // Erhöht den Wert der Eigenschaft 'value' des Objekts
+    printLn(obj.value); // Gibt den neuen Wert von 'value' aus
+}
+
+
+let obj2 = { value: 20 };
+
+function changeValue(obj2) {
+    obj2.value++
+    printLn(obj2.value);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+printH(1, "Pass by Value & Pass by Reference");
+printH(2, "Pass by Value");
+increase(obj);
+console.log(obj.value); // Ausgabe: 11 (Originalobjekt wurde geändert)
+
+
+changeValue(obj2);
+console.log(obj2.value); // Ausgabe: 21 (Originalobjekt wurde geändert)
+printHr();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+</html>

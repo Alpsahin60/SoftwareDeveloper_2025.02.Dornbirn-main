@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../Kurs/common.css">
+    <link rel="stylesheet" href="mainstyle.css">
+    <link rel="stylesheet" href="styledblank.css">
+    <script src="../../../Kurs/common.js" defer></script>
+    <title>JavaScript</title>
+
+    <h1>JavaScript</h1>
+    <h2>Donnerstag, 13. März 2025</h2>
+
+    <h3 class="textColor01">JavaScript Function</h3>
+    
+<ul>
+    <li class="textColor02">
+        <span class="underline">Was sind Funktionen, wofür sind Sie nützlich?</span>
+        <p>In <b>JavaScript</b> sind Funktionen wiederverwendbare Codeblöcke, die eine bestimmte Aufgabe ausführen. Funktionen machen den Code strukturierter, übersichtlicher und wiederverwendbar, da sie einmal definiert und beliebig oft aufgerufen werden können.</p>
+        <p><strong>🔹Warum sind Funktionen nützlich?</strong></p>
+        <ol>
+            <li><strong>Wiederverwendbarkeit</strong> - Einmal definierte Funktionen können mehrfach aufgerufen werden.</li>
+            <li><strong>Struktur & Lesbarkeit</strong> - Code wird modularer und einfacher zu verstehen.</li>
+            <li><strong>Vermeidung von Redundanz</strong> - Gleicher Code muss nicht mehrfach geschrieben werden.</li>
+            <li><strong>Wartbarkeit</strong> - Änderungen müssen nur an einer Stelle vorgenommen werden.</li>
+            <li><strong>Kapselung</strong> - Funktionen können Daten und Logik verbergen, um ungewollte Änderungen zu verhindern.</li>
+        </ol>
+        <p><strong>🔹Funktion erstellen & aufrufen</strong></p>
+        <div class="code-box">
+            <code>
+                function sagHallo(name) {
+                    console.log("Hallo " + name + "!");
+                }
+                sagHallo("Görkem"); // Ausgabe: Hallo Görkem!
+            </code>
+        </div>
+    </li>
+</ul>
+<br>
+
+<ul>
+    <li class="textColor02">
+        <span class="underline">Was sind eingabe Parametern einer Funktion, kann ich eine Parameter als Optional verwenden?</span>
+        <p>Eingabeparameter (Argumente) sind Werte, die einer Funktion übergeben werden, um sie flexibel nutzbar zu machen. Ja! In JavaScript kannst du Parameter optional machen, indem du Standardwerte oder undefined-Checks verwendest.</p>
+        <p><strong>🔹Beispiel: Funktion mit Parametern</strong></p>
+        <div class="code-box">
+            <code>
+                function begruessung(name) {
+                    console.log("Hallo " + name + "!");
+                }
+                begruessung("Görkem"); // Ausgabe: Hallo Görkem!
+                begruessung("Max"); // Ausgabe: Hallo Max!
+            </code>
+        </div>
+    </li>
+</ul>
+<br>
+
+<ul>
+    <li class="textColor02">
+        <span class="underline">Was ist ein Rückgabewert? Was muss ich da berücksichtigen?</span>
+        <p>Ein Rückgabewert ist das Ergebnis, das eine Funktion nach ihrer Ausführung zurückliefert. In JavaScript geschieht dies mit return.</p>
+        <p><strong>🔹Beispiel: Funktion mit Rückgabewert</strong></p>
+        <div class="code-box">
+            <code>
+                function addiere(a, b) {
+                    return a + b;
+                }
+                let summe = addiere(5, 3);
+                console.log(summe); // Ausgabe: 8
+            </code>
+        </div>
+        <p>✅ return gibt das Ergebnis zurück, das in einer Variable gespeichert oder weiterverwendet werden kann.</p>
+        <p>📌 Fazit</p>
+            <ul>
+                <li> return liefert einen Wert zurück und beendet die Funktion.</li>
+                <li> Ohne return gibt die Funktion undefined zurück.</li>
+                <li> Um mehrere Werte zurückzugeben, nutzt man Arrays oder Objekte. 🚀</li>
+            </ul>
+    
+    </li>
+</ul>
+<br>
+
+<ul>
+    <li class="textColor02">
+        <span class="underline">Was bedeuten die Begriffe "pass by value" und "pass by reference"?</span>
+        <p>Bei <strong>Pass by Value</strong> wird eine Kopie des Wertes an eine Funktion übergeben. Änderungen an der Kopie beeinflussen das Original nicht.</p>
+        <div class="code-box">
+            <code>
+                let zahl = 5;
+                function verdopple (x) {
+                    x = x * 2;
+                }
+                verdopple(zahl);
+                console.log(zahl); // Ausgabe: 5 bleibt unverändert
+            </code>
+        </div>
+        <p>Bei <strong>Pass by Reference</strong> wird die Speicheradresse des Werts übergeben. Änderungen an der Referenz beeinflussen das Original.</p>
+        <div class="code-box">
+            <code>
+                let arr = [1, 2, 3];
+                function addiereElement(arr) {
+                    arr.push(4);
+                }
+                addiereElement(arr);
+                console.log(arr); // Ausgabe: [1, 2, 3, 4] // wurde verändert
+            </code>
+        </div>
+    </li>
+</ul>
+<br>
+
+<ul>
+    <li class="textColor02">
+        <span class="underline">Warum ist es uns als Entwickler wichtig, wie Parameter übergeben werden?</span>
+        <p>In JavaScript wird der Parameterübergabe-Typ wichtig, da er beeinflusst, wie Daten in Funktionen verändert werden:</p>
+        <ol>
+            <li><strong>Primitivwerte (z. B. Zahlen, Strings):</strong> Werden per Wert übergeben, d.h., Änderungen in der Funktion betreffen den Originalwert nicht.</li>
+            <li><strong>Objekte und Arrays:</strong> Werden per Referenz übergeben, d.h., Änderungen in der Funktion betreffen das Originalobjekt oder Array.</li>
+        </ol>
+        <p><strong>Warum ist das wichtig?</strong></p>
+        <ul>
+            <li>Verhindert unerwünschte Änderungen</li>
+            <li>Optimiert die Leistung, besonders bei großen Datenstrukturen </li>
+            <li>Macht den Code klarer und leichter wartbar</li>
+        </ul>
+        <li><p>Beispiel mit einem primitiven Typ (Wertübergabe):</p></li>
+        <div class="code-box">  
+            <code>
+                function modifyValue(x) {
+                x = 10;
+                }
+        
+                let a = 5;
+                modifyValue(a);
+                console.log(a);  // Gibt 5 aus, weil a nicht verändert wurde
+        </code>
+    </div>
+    <li><p>Beispiel mit einem komplexen Typ (Referenzübergabe):</p></li>
+        <div class="code-box">  
+            <code>
+                function modifyObject(obj) {
+                obj.name = "Ali";
+                }
+            
+                let person = { name: "Ali" };
+                modifyObject(person);
+                console.log(person.name);  // Gibt "Ali" aus, weil die Referenz auf das Objekt verändert wurde
+            </code>
+        </div>
+    </li>
+</ul>
+<br>
+    <h4>‼️➡️ Aufgaben</h4>
+    <ul>
+        <li><a href="../../../Gyula/week 05/passByValue_passByReference.html" -> Beispiel von Gyula</a></li>
+        <li><a href="JS Basics/JS Funktionen/passbyvalue-passbyreference.html" -> Code ist im HTML</a></li>
+    </ul>
+    <br>
+
+<ul>
+    <li class="textColor02">
+        <span class="underline">Was bedeut, dass eine Funktion rekursiv ist?</span>
+        <p>Eine rekursive Funktion ist eine Funktion, die sich selbst aufruft, um eine Aufgabe zu lösen. Bei der Rekursion ruft die Funktion in ihrem eigenen Körper sich selbst auf, um das Problem in kleinere Teilprobleme zu zerlegen. Dies ist besonders nützlich, wenn ein Problem in kleinere, ähnliche Teilprobleme unterteilt werden kann.</p>
+        <p>Es gibt zwei Hauptbestandteile einer rekursiven Funktion:</p>
+        <ul>
+            <li><p>Rekursiver Aufruf: Die Funktion ruft sich selbst mit neuen Eingabewerten auf, die das Problem weiter vereinfachen.</p></li>
+            <li><p>Abbruchbedingung (Basisfall): Jede rekursive Funktion benötigt eine Bedingung, die den rekursiven Aufruf stoppt, um eine unendliche Schleife zu vermeiden. Diese Bedingung tritt ein, wenn das Problem so stark vereinfacht ist, dass es ohne weitere Rekursion gelöst werden kann.</p></li>
+        </ul>
+
+        <br>
+
+        <li class="textColor02">
+            <span class="underline">Beispiel für eine rekursive Funktion -> Factorial</span>
+            <p>Die Fakultät (Factorial) einer Zahl n ist das Produkt aller positiven ganzen Zahlen bis n:</p>
+            <div class="code-box">  
+                <code>
+                    function factorial(n) {
+                        // Basisfall: Wenn n 0 ist, gebe 1 zurück
+                        if (n === 0) {
+                          return 1;
+                        }
+                        // Rekursiver Aufruf: n * (n-1)!
+                        return n * factorial(n - 1);
+                      }
+                      
+                      console.log(factorial(5)); // Gibt 120 aus (5 * 4 * 3 * 2 * 1)
+                </code>
+            </div>
+
+            <p>-> Erklärung:</p>
+            <ul>
+                <li>Der Basisfall ist n === 0, bei dem die Funktion den Wert 1 zurückgibt. Das ist die Bedingung, die die Rekursion beendet.</li>
+                <li>Der rekursive Aufruf passiert im return n * factorial(n - 1);. Hier ruft sich die Funktion selbst auf, aber mit einem kleineren Wert von n.</li>
+
+        </li>
+    </li>
+</ul>
+<br>
+
+    <h4>🚀Gruppen Coding Session mit Gyula</h4>
+    <ul>
+        <li><a href="../../../Gyula/week 05/Nilakanta.html" -> Pi Zahl (nach Nilakanta)</a></li>
+        <li><a href="JS Datatypes/prime-numbers.html"-> Prim Zahlen </a></li>
+        
+    </ul>     
+</head>
+</html>   

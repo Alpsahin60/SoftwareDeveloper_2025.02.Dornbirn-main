@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Städteverwaltung</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main>
+    <h1>Städteverwaltung</h1>
+    <button class="toggle-darkmode" onclick="toggleDarkMode()">🌙</button>
+
+    <% if (user) { %>
+      <h2>Hallo, <%= user.username %>!</h2>
+      <form method="POST" action="/logout" style="display:inline;">
+        <button type="submit">Logout</button>
+      </form>
+
+      <h3>Deine Städte</h3>
+      <ul>
+        <% if (cities.length === 0) { %>
+          <li>Keine Einträge</li>
+        <% } else { %>
+          <% cities.forEach(city => { %>
+            <li>
+              <strong><%= city.name %></strong> - Bevölkerung: <%= city.population %>
+              <form method="POST" action="/delete/<%= city.id %>" style="display:inline;">
+                <button type="submit">Löschen</button>
+              </form>
+              <a href="/cities/edit/<%= city.id %>">Bearbeiten</a>
+            </li>
+          <% }) %>
+        <% } %>
+      </ul>
+
+      <h3>Neue Stadt hinzufügen</h3>
+      <form method="POST" action="/add">
+        <input type="text" name="name" placeholder="Stadtname" required />
+        <input type="number" name="population" placeholder="Bevölkerung" required />
+        <button type="submit">Hinzufügen</button>
+      </form>
+
+    <% } else { %>
+      <h2>Willkommen! Bitte <a href="/login">einloggen</a> oder <a href="/register">registrieren</a>.</h2>
+    <% } %>
+  </main>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('dark-mode', document.body.classList.contains('dark-mode'));
+    }
+
+    // Load saved preference
+    if (localStorage.getItem('dark-mode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>

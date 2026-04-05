@@ -1,0 +1,443 @@
+@font-face {
+    font-family: 'Slabo';
+    src: url(Font/text/Slabo_13px/Slabo13px-Regular.ttf);
+}
+
+@font-face {
+    font-family: 'Asap';
+    src: url(Font/header/Asap_Condensed/AsapCondensed-LightItalic.ttf);
+}
+
+@font-face {
+    font-family: 'QuickSand';
+    src: url(Font/header/Quicksand/Quicksand-VariableFont_wght.ttf);
+}
+
+:root {
+    color-scheme: light dark;
+    --cyan: #a0eeee;
+    --dcyan: hsl(180, 70%, 38%);
+    --grau: #f0f0f0;
+    --dbackground: rgb(31, 31, 31);
+
+  }
+
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.logo {
+    margin: 20px;
+    display: flex;
+    justify-content: center;
+
+}
+
+.logo img {
+    width: clamp(200px, 50%, 400px);
+    height: auto;
+}
+
+.intro {
+    background-color: var(--grau);
+    padding: 30px;
+    margin: 20px;
+    border-radius: 10px;
+    font-family: 'Asap';
+}
+
+.intro h1 {
+    font-size: 2.2em;
+}
+
+.intro p {
+    font-family: 'QiuckSand';
+    font-size: 1.2em;
+    margin-left: 20vw;
+    margin-right: 20vw;
+}
+
+.searchbar {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    background-color: var(--cyan);
+    padding: 10px 0;
+    width: 100%;
+}
+
+.searchbar input[type="text"] {
+    width: 65%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'QuickSand';
+}
+
+.searchbar button {
+    background-color: var(--grau);
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'QuickSand';
+    cursor: pointer;
+}
+
+.searchbar button img {
+    width: 25px;
+}
+
+.menu div {
+    background-color: var(--grau);
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'QuickSand';
+    cursor: pointer;
+}
+
+.menu img {
+    width: 25px;
+}
+
+nav ul {
+    margin-top: 0;
+    text-align: left;
+    display: none;
+    position: absolute;
+    background-color: var(--grau);
+    min-width: 140px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+nav:hover ul{
+    display: block;
+    padding: 10px 0;
+}
+
+.menu li {
+    list-style-type: none;
+    padding: 10px 10px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+}
+
+.kurse {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(100px, 400px));
+    justify-content: space-between;
+    gap: 40px;
+    padding: 30px;
+}
+
+.kurse div:first-child {
+    grid-column: 1 / -1;
+    font-family: 'slabo';
+    font-size: 1.5em;
+}
+
+.kurs {
+    background-color: var(--grau);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    font-family: 'slabo';
+}
+
+.kurs p {
+    font-family: 'QuickSand';
+}
+
+.kurs button {
+    background-color: var(--cyan);
+    border: none;
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-family: 'QuickSand';
+    cursor: pointer;
+}
+
+.kurs button a {
+    text-decoration: none;
+    color: black;
+}
+
+.kurs img {
+    width: clamp(250px, 20vw, 350px);
+    height: auto;
+}
+
+
+
+.intro img {
+    width: clamp(200px, 50%, 400px);
+    height: auto;
+    
+}
+
+#software-intro {
+    width: clamp(270px, 50%, 50%);
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+
+}
+
+.content {
+    border: #a0eeee 2px solid;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 30vw));
+    justify-content: space-between;
+    gap: 40px;
+    padding: 30px;
+    margin-bottom: 3vh;
+}
+
+.content p {
+    font-family: 'QuickSand';
+}
+
+.content div:first-child {
+    grid-column: span 2;
+    font-family: 'slabo';
+    font-size: 1.5em;
+}
+
+.details {
+    background-color: #f0f0f0;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    font-family: 'Asap';
+}
+
+.detailsbutton {
+    grid-column: span 2;
+    background-color: white;
+    box-shadow: none;
+}
+
+#cta {
+    background-color: #a0eeee;
+    padding: 20px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 5px;
+    font-family: 'QuickSand';
+    cursor: pointer;
+}
+
+.detailsbutton button a {
+    text-decoration: none;
+    color: black;
+}
+
+.image {
+    grid-column: span 2;
+}
+
+.image img {
+    width: clamp(200px, 100%, 500px);
+    height: auto;
+}
+
+#content-middle{
+    grid-column: span 2;
+}
+
+.erfahrung {
+    border: var(--cyan) 2px solid;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 30vw));
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 30px;
+    margin-bottom: 3vh;
+}
+
+.erfahrung div:first-child {
+    grid-column: span 2;
+    font-family: 'slabo';
+    font-size: 1.5em;
+}
+
+.erfahrung:last-child {
+    grid-column: span 2;
+    box-shadow: none;
+}
+
+.erfahrung div:nth-child(4) {
+    grid-column: span 2;
+}
+
+.erfahrung div:last-child button {
+    grid-column: span 2;
+    background-color: var(--cyan);
+    box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	body {
+		background-color: var(--dbackground);
+        color: black;
+	}
+
+    h2 {
+        color: #ffffff;
+    }
+
+    .logo {
+        background-color: gray;
+        border-radius: 10px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .intro {
+        background-color: gray;
+        color: #ffffff;
+    }
+
+    .searchbar {
+        background-color: var(--dcyan);
+    }
+
+    .searchbar input{
+        background-color: gray;
+    }
+
+    .searchbar input::placeholder {
+        color: white;
+    }
+
+    .searchbar button {
+        background-color: gray;
+    }
+
+    .searchbar button img {
+        filter: invert(1);
+    }
+
+    .menu div {
+        background-color: gray;
+    }
+
+    .menu img {
+        filter: invert(1);
+    }
+
+    .kurs {
+        background-color: gray;
+        color: white;
+    }
+
+    .kurs button {
+        background-color: var(--dcyan);
+    }
+
+    .kurs button a {
+        color: white;
+    }
+
+    .content {
+        border: var(--dcyan) 2px solid;
+    }
+
+    .details {
+        background-color: gray;
+        color: white;
+    }
+
+    .detailsbutton {
+        background-color: rgb(31, 31, 31);
+    }
+
+    #cta {
+        background-color: var(--dcyan);
+    }
+
+    .detailsbutton button a {
+        color: white;
+    }
+
+    .erfahrung {
+        border: var(--dcyan) 2px solid;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    nav ul {
+        right: -0px;
+        text-align: right;
+    }
+
+    .intro p {
+        margin-left: 5vw;
+        margin-right: 5vw;
+    }
+
+    .content {
+        grid-template-columns: repeat(1, 1fr);
+        padding: 10px;
+        width: 80vw;
+        font-size: small;
+        gap: 20px;
+    }
+
+    .content div:first-child {
+        grid-column: span 1;
+    }
+
+    .content div:last-child {
+        grid-column: span 1;
+    }
+
+    .details {
+        padding: 5px;
+    }
+    
+    .erfahrung {
+        grid-template-columns: repeat(1, 1fr);
+        padding: 30px;
+        width: 80vw;
+        font-size: small;
+    }
+
+    .erfahrung div:first-child {
+        grid-column: span 1;
+    }
+
+    .erfahrung div:nth-child(4) {
+        grid-column: span 1;
+    }
+
+    .erfahrung div:last-child {
+        grid-column: span 1;
+    }
+    
+    .intro {
+        padding: 10px;
+    }
+
+    .kurse {
+        grid-template-columns: repeat(1, 1fr);
+        padding: 20px;
+    }
+
+    .kurse div:first-child {
+        grid-column: span 1;
+    }
+
+    
+}

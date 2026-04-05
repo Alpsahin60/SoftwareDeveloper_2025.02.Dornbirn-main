@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <button id="fetchButton">Fetch Data</button>
+  <button id="addButton">Add New Item</button>
+  <div id="content">
+
+  </div>
+
+  <script>
+    const content = document.getElementById('content');
+    const server = 'http://192.168.0.71:3000/objects'; // API URL
+
+    async function fetchData() {
+      try {
+        const response = await fetch(server);
+        const data = await response.json();
+        renderList(data);
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    }
+
+    function renderList(data) {
+      content.innerHTML = ''; // Clear content
+      const list = document.createElement('ul');
+
+      data.forEach(item => {
+        const listItem = document.createElement('li');
+        listItem.textContent = item.name;
+        listItem.addEventListener('click', () => renderDetails(item));
+        list.appendChild(listItem);
+      });
+
+      content.appendChild(list);
+    }
+
+    function renderDetails(item) {
+      content.innerHTML = ''; // Clear content
+
+      const details = document.createElement('div');
+      details.innerHTML = `<h2>${item.name}</h2>`;
+
+      // Iterate over the `data` object and create a div for each key-value pair
+      for (const [key, value] of Object.entries(item.data)) {
+        const detailDiv = document.createElement('div');
+        detailDiv.innerHTML = `<strong>${key}:</strong> ${value}`;
+        details.appendChild(detailDiv);
+      }
+
+      const backButton = document.createElement('button');
+      backButton.textContent = 'Back to List';
+      backButton.addEventListener('click', fetchData);
+
+      content.appendChild(details);
+      content.appendChild(backButton);
+
+    }
+
+    async function addNewItem() {
+      // Create the popup container
+      const popup = document.createElement('div');
+      popup.style.position = 'fixed';
+      popup.style.top = '50%';
+      popup.style.left = '50%';
+      popup.style.transform = 'translate(-50%, -50%)';
+      popup.style.backgroundColor = '#fff';
+      popup.style.padding = '20px';
+      popup.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.2)';
+      popup.style.zIndex = '1000';
+
+      // Create the form elements
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.placeholder = 'Name';
+      nameInput.style.display = 'block';
+      nameInput.style.marginBottom = '10px';
+
+      const colorInput = document.createElement('input');
+      colorInput.type = 'text';
+      colorInput.placeholder = 'Color';
+      colorInput.style.display = 'block';
+      colorInput.style.marginBottom = '10px';
+
+      const capacityInput = document.createElement('input');
+      capacityInput.type = 'number';
+      capacityInput.placeholder = 'Capacity';
+      capacityInput.style.display = 'block';
+      capacityInput.style.marginBottom = '10px';
+
+      const cpuInput = document.createElement('input');
+      cpuInput.type = 'text';
+      cpuInput.placeholder = 'CPU';
+      cpuInput.style.display = 'block';
+      cpuInput.style.marginBottom = '10px';
+
+      const priceInput = document.createElement('input');
+      priceInput.type = 'number';
+      priceInput.placeholder = 'Price';
+      priceInput.style.display = 'block';
+      priceInput.style.marginBottom = '10px';
+
+      const saveButton = document.createElement('button');
+      saveButton.textContent = 'Speichern';
+      saveButton.style.marginRight = '10px';
+
+      const cancelButton = document.createElement('button');
+      cancelButton.textContent = 'Abbrechen';
+
+      // Append elements to the popup
+      popup.appendChild(nameInput);
+      popup.appendChild(colorInput);
+      popup.appendChild(capacityInput);
+      popup.appendChild(cpuInput);
+      popup.appendChild(priceInput);
+      popup.appendChild(saveButton);
+      popup.appendChild(cancelButton);
+
+      // Append the popup to the body
+      document.body.appendChild(popup);
+
+      // Handle save button click
+      saveButton.addEventListener('click', async () => {
+        const newItem = {
+          name: nameInput.value,
+          data: {
+            color: colorInput.value,
+            capacity: parseInt(capacityInput.value, 10),
+            cpu: cpuInput.value,
+            price: parseFloat(priceInput.value),
+          },
+        };
+
+        try {
+          const response = await fetch(server, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(newItem),
+          });
+
+          if (!response.ok) {
+            throw new Error(`Error: ${response.status} ${response.statusText}`);
+          }
+
+          const data = await response.json();
+          console.log('Item added successfully:', data);
+
+          // Close the popup and refresh the list
+          document.body.removeChild(popup);
+          fetchData();
+        } catch (error) {
+          console.error('Error adding new item:', error);
+        }
+      });
+
+      // Handle cancel button click
+      cancelButton.addEventListener('click', () => {
+        document.body.removeChild(popup);
+      });
+    }
+
+    document.getElementById('addButton').addEventListener('click', addNewItem);
+    document.getElementById('fetchButton').addEventListener('click', fetchData);
+  </script>
+</body>
+
+
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express</title>
+    <link rel="stylesheet" href="../common.css">
+    <script src="../common.js" defer></script>
+    <meta name="robots" content="noindex">
+    <meta name="googlebot" content="nosnippet">
+    <style>
+        @keyframes task {
+            0%   { transform: translateX(0);}
+            50%  { transform: translateX(50%);}
+            100% { transform: translateX(0);}
+
+        }
+        .specialTask{
+            color:hsl(300, 85%, 25%);
+            font-size: 1.8em;
+            animation: task 4s linear infinite;
+        }
+    </style>
+</head>
+
+<body>
+<div class="menu">
+    <a href="../../index.html">Home</a>
+    <a href="../Aufgaben.html">Aufgaben</a>
+    <a href="#Aufgabe1ID">Aufgabe 1: Recherche</a>
+    <a href="#Aufgabe2ID">Aufgabe 2: Eigene Worte finden</a>
+    <a href="#Aufgabe3ID">Aufgabe 3: Implementierung</a>
+    <a href="#Aufgabe4ID">Aufgabe 4: Erfahrung dokumentieren</a>
+</div>
+
+<h1 id="Aufgabe1ID">Aufgabe 1: Recherche</h1>
+<p>Dokumente zu lesen:</p>
+<ol>
+    <li><a href="https://expressjs.com/" target="_blank">Express.js Offizielle Dokumentation</a></li>
+    <li><a href="https://www.npmjs.com/package/express" target="_blank">npm express</a></li>
+    <li><a href="https://www.npmjs.com/package/@types/express" target="_blank">npm @types/express</a></li>
+    <li><a href="https://www.npmjs.com/package/dotenv" target="_blank">npm dotenv</a></li>
+    <li><a href="https://www.npmjs.com/package/ejs" target="_blank">npm ejs</a></li>
+    <li><a href="https://www.npmjs.com/package/@types/ejs" target="_blank">npm @types/ejs</a></li>
+</ol>
+
+<p>Fragen:</p>
+<ol>
+    <li>Was ist Express.js? Wozu wird es verwendet?</li>
+    <li>Wie installiere ich Express.js in einem TypeScript-Projekt?</li>
+    <li>Wie erstelle ich einen einfachen Web-Server mit Express?</li>
+    <li>Was ist dotenv und warum sollte man es verwenden?</li>
+    <li>Wie definiere ich Routes in Express?</li>
+    <li>Wie kann ich statische Dateien mit Express bereitstellen?</li>
+    <li>Wie kann ich eine JSON als REST API als Ergebnis bereitstellen?</li>
+    <li>Wie kann ich eine generierte HTML Dokument als Ergebnis bereitstellen?</li>
+    <li>Wie behandle ich HTTP-Anfragen (GET, POST, etc.)?</li>
+    <li>Wie kann ich Query-Parameter und URL-Parameter verarbeiten?</li>
+    <li>Wie kann ich Body eines Query lesen?</li>
+    <li>Was kann ich als Body in einem Query bekommen?</li>
+    <li>Was sind Middleware-Funktionen in Express?</li>
+    <li>Wie implementiere ich Error-Handling in Express?</li>
+    <li>Was sind die Best Practices für die Strukturierung einer Express-Anwendung?</li>
+    <li>Wie stelle ich die Sicherheit meiner Express-Anwendung sicher?</li>
+    <li>Wie integriere ich Express mit einer Datenbank?</li>
+    <li>Wie kann ich eine Webserver erstellen, der HTTPS unterstützt?</li>
+</ol>
+
+<h1 id="Aufgabe2ID">Aufgabe 2: Eigene Worte finden</h1>
+<p>Dokumentiere deine Recherche auf deiner "Journal" Seite!</p>
+<ol>
+    <li>Erfahrung in Journal Seite eintragen</li>
+    <li>mit Git Commit die Änderungen festlegen</li>
+    <li>mit Git Push die Änderungen auf dem gemeinsamen Repository hochladen</li>
+</ol>
+
+<h1 id="Aufgabe3ID">Aufgabe 3: Implementierung</h1>
+<h2>Erstellen eines Express Web-Servers</h2>
+
+<h3>Anforderungen</h3>
+<ol>
+    <li>Erstelle einen grundlegenden Express-Server mit nodemon und TypeScript</li>
+    <li>Implementiere verschiedene Route-Handler für:
+        <ul>
+            <li>Eine Hello World Seite ("/hello")</li>
+            <li>Eine API-Route ("/api/data") --&gt; nur GET-Request</li>
+            <li>Eine statische Datei-Route für HTML/CSS/JS Dateien</li>
+        </ul>
+    </li>
+    <li>Verwende dotenv für Umgebungsvariablen (Server-Port)</li>
+    <!--li>Bonus: Implementiere Error-Handling</li>
+    <li>Bonus: Füge Logging für Anfragen hinzu</li-->
+</ol>
+
+<h3>Schritt-für-Schritt-Anleitung</h3>
+<ul>
+    <li>Sehen wir uns nach den Aufgaben 1 und 2 an ;-)</li>
+</ul>
+
+<h2>Vervollständige dein Webserver für einen completten REST API</h2>
+<ol>
+    <li>Create GET Request für /api/city</li>
+    <li>Create POST Request für /api/city</li>
+    <li>Create PUT Request für /api/city/:id</li>
+    <li>Create PATCH Request für /api/city/:id</li>
+    <li>Create DELETE Request für /api/city/:id</li>
+</ol>
+
+<h2>Erstelle einen neuen Server mit EJS</h2>
+<ol>
+    <li>Erstelle einen neuen Express-Server</li>
+    <li>Verwende dotenv für Umgebungsvariablen (Server-Port)</li>
+    <li>Stelle sicher, dass statische Dateien (CSS/JS) korrekt geladen werden</li>
+    <li>Konfiguriere EJS als Template-Engine</li>
+    <li>Implementiere eine Route, die eine EJS-Vorlage rendert</li>
+    <li>Implementiere eine einfache Fehlerseite (404)</li>
+    <li>Implementiere eine einfache Navigation zwischen verschiedenen EJS-Seiten</li>
+    <li>Füge eine einfache Formularverarbeitung hinzu</li>
+    <li>Verwende Redirect nach Bearbeitung von POST abfragen</li>
+</ol>
+
+<h2>Bonusaufgabe: Login / Logout for your EJS Webseite</h2>
+<p><b>SECURITY</b>: Benutzerverwaltung und Authenthifiziereung sind komplexe und oft sicherheitsrelevanten Themen. Lieber eine state of Art Lösung verwenden, als selbst herumexperimentieren...</p>
+<p>Es gibt unzählige Anbieter, die Authenthifiziereung anbieten:</p>
+<ol>
+    <li><a href="https://auth0.com/" target="_blank">Auth0</a></li>
+    <li><a href="https://firebase.google.com/docs/auth" target="_blank">Firebase Authentication (google)</a></li>
+    <li><a href="https://aws.amazon.com/de/cognito/" target="_blank">Amazon AWS Cognito</a></li>
+    <li>...</li>
+</ol>
+
+<h3>Erstelle eine Webseite mit Auth0 Integration</h3>
+<ol>
+    <li>Auth0  (kostenloses) Account anlegen</li>
+    <li>Erstelle eine Anwendung auf Auth0 Dashboard</li>
+    <li>Sample Code herunterladen</li>
+    <li>Abhängigkeiten installieren und Sample Code testen</li>
+    <li>Die entsprechende Auth0 Code-Blöcke in deinem server.JS übernehmen</li>
+    <li>Webseite mit Login Formular erstellen</li>
+    <li>Falls der User Angemeldet ist, seine Name ausdrucken</li>
+    <li>Seiteninhalt nur für Angemeldeten User darstellen, ansonstens nur den Login Formular.</li>
+    <li>Implementiere eine Logout-Funktion</li>
+</ol>
+
+
+
+    <h2>Bonusaufgabe: Erstelle eine Webseite / REST API mit Auth0 Integration</h3>
+    <ol>
+        <li>Auth0  (kostenloses) Account anlegen</li>
+        <li>Erstelle eine Anwendung auf Auth0 Dashboard</li>
+        <li>Sample Code herunterladen</li>
+        <li>Abhängigkeiten installieren und Sample Code testen</li>
+        <li>Die entsprechende Auth0 Code-Blöcke in deinem server.JS übernehmen</li>
+        <li>In fetch Aufruf auch das "bearer" Token hinzufügen</li>
+        <li>Validiere den "bearer" Token im Backend</li>
+    </ol>
+
+    
+    <h2>Tarea extra: Desarrollo de una aplicación ToDo completa (für Carlos)</h2>
+    <h3>Objetivo del proyecto</h3>
+    <p>El objetivo de este proyecto es desarrollar una aplicación web de tareas pendientes totalmente funcional. La aplicación debe permitir a los usuarios crear, gestionar, editar y eliminar tareas. Los datos se almacenarán en una base de datos MySQL. La aplicación está realizada con el framework Express.js y utiliza EJS (Embedded JavaScript Templates) para el renderizado del lado del servidor de la interfaz de usuario.</p>
+
+    <h3>Tecnologías</h3>
+    <p><b>Backend:</b> Node.js con Express.js</p>
+    <p><b>Motor de plantillas:</b> EJS</p>
+    <p><b>Base de datos:</b> MySQL</p>
+    <p><b>Frontend:</b> HTML5, CSS3, JavaScript opcional para interactividad</p>
+    <p><b>Conexión a base de datos:</b> Paquete MySQL node (por ejemplo, mysql2 o sequelise)</p>
+
+    <h3>Requisitos funcionales</h3>
+
+    <p>Gestión de tareas</p>
+    <ul>
+        <li>Creación de nuevas tareas</li>
+        <li>Edición de tareas existentes</li>
+        <li>Eliminación de tareas</li>
+        <li>Marcar tareas como completadas/no completadas</li>
+        <li>Categorización o priorización de tareas (por ejemplo, "Urgente", "Más tarde")</li>
+    </ul>
+    <p>Interfaz de usuario</p>
+    <ul>
+        <li>Vista general de todas las tareas con visualización del estado</li> 
+        <li>Posibilidad de filtrar (por ejemplo, "todas", "abiertas", "completadas")</li>
+        <li>Diseño adaptable (también puede utilizarse en dispositivos móviles)</li>
+    </ul>
+
+    <h3>Persistencia de datos</h3>
+    <p>Todas las tareas y su estado se almacenan en una base de datos MySQL</p>
+    <p>Base de datos estructurada con al menos dos tablas:</p>
+    <ul>
+        <li>Tareas (por ejemplo, id, título, descripción, estado, prioridad, created_at, updated_at)</li>
+        <li>Usuarios opcionales (para operaciones multiusuario)</li>
+    </ul>
+
+    <p>Enrutamiento y lógica de servidor</p>
+    <ul>
+        <li>Rutas compatibles con REST para el tratamiento de datos (GET, POST, PUT, DELETE)</li>
+        <li>Separación de rutas, controladores y lógica de base de datos</li>
+    </ul>
+
+<h3>Requisitos no funcionales</h3>
+
+    <p>Estructura de código limpia y modular (se recomienda una arquitectura MVC)</p>
+    <p>Plantillas EJS legibles con un diseño razonable</p>
+    <p>Tratamiento de errores en formularios y accesos a bases de datos</p>
+    <p>Documentación del proyecto (README.md con instrucciones de instalación y uso)</p>
+
+    <h3>Opciones de extensión (opcional)</h3>
+    <p>Autenticación de usuarios (inicio de sesión/registro)</p>
+    <p>Uso de AJAX para la recarga dinámica de tareas</p>
+    <p>Ordenación de tareas mediante arrastrar y soltar</p>
+    <p>Exportación de la lista de tareas como PDF o CSV</p>
+    <p>Si lo desea, también puedo ayudarle a diseñar la estructura de la base de datos, la estructura de directorios o los fragmentos de código iniciales.</p>
+
+
+
+
+
+<h1 id="Aufgabe4ID">Aufgabe 4: Erfahrung dokumentieren</h1>
+<p>Dokumentiere deine Erfahrungen auf deiner "Journal" Seite!</p>
+
+<div class="menu">
+    <a href="../../Work/Alparslan/Week 01/Journal.html">Alparslan</a>
+    <a href="../../Work/Carlos/main.html">Carlos</a>
+    <a href="../../Work/Daniela/Week 01/Journal.html">Daniela</a>
+    <a href="../../Work/Görkem/Mainpage/mymainpage01.html">Görkem</a>
+    <a href="../../Work/Gyula/Week 01/Journal.html">Gyula</a>
+    <a href="../../Work/Leonie/Mainpage/Mainpage.html">Leonie</a>
+    <a href="../../Work/Mehmet/Journal/journal.html">Mehmet</a>
+</div>
+<button class="toTheTop">&#x1F51D;</button>
+</body>
+
+</html>

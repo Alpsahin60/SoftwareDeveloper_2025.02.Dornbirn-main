@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/Kurs/common.js"></script>
+    <link rel="stylesheet" href="/Work/Sandro/style.css">
+    <title>Test02</title>
+</head>
+<body>
+    
+<script>
+
+    let timesUp = 0.20;
+    
+    let startN = 3;
+
+    let endN = 8;
+
+    printH(2, "Starting from " + startN + ", increment value by " + timesUp + " until " + endN);
+
+    increaseByNumber(timesUp, startN, endN)
+
+    function increaseByNumber(increment, from, to){
+        for( i = 100*from; i <= 100*to; i+=increment*100){
+            printLn(i/100);
+        }
+        
+    }
+
+    /* In this formula there is a number "correction", where all the parameters are multiplied by 100
+    and the resulting i is then divided by 100. This is an usual workaround to avoid floating point decimals.
+    */
+
+</script>
+
+</body>
+</html>
