@@ -38,7 +38,9 @@ const elements = {
   }
 };
 
-const API_URL = 'http://192.168.0.53:3000/api/todo';
+function saveTodos() {
+  localStorage.setItem('todos', JSON.stringify(allTodos));
+}
 
 // =======================
 // Hilfsfunktionen
@@ -117,61 +119,44 @@ function clearFormInputs() {
 async function loadTodosFromAPI() {
   elements.spinner.classList.remove('hidden');
   try {
-    const response = await fetch(API_URL);
-    const data = await response.json();
-    allTodos = data;
-    renderTodoList(data);
-  } catch (error) {
-    console.error('Fehler beim Laden der Todos:', error);
+    const stored = localStorage.getItem('todos');
+    if (!stored) {
+      allTodos = [
+        { id: 1, title: 'Willkommen bei der Todo App!', description: 'Dies ist eine Demo. Erstelle, bearbeite und lösche Todos.', dueDate: '', responsible: 'Demo', priority: 1, complete: false },
+        { id: 2, title: 'Neues Todo erstellen', description: 'Klicke auf "Neues Todo" um ein eigenes zu erstellen.', dueDate: '', responsible: 'Demo', priority: 2, complete: false },
+        { id: 3, title: 'Dark Mode testen', description: 'Klicke auf den Theme-Button unten.', dueDate: '', responsible: 'Demo', priority: 3, complete: true },
+      ];
+      saveTodos();
+    } else {
+      allTodos = JSON.parse(stored);
+    }
+    renderTodoList(allTodos);
   } finally {
     elements.spinner.classList.add('hidden');
   }
 }
 
 async function createTodoAPI(todo) {
-  try {
-    await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(todo)
-    });
-  } catch (error) {
-    console.error('Fehler beim Erstellen eines Todos:', error);
-  }
+  todo.id = Date.now();
+  allTodos.push(todo);
+  saveTodos();
 }
 
 async function updateTodoAPI(id, updates) {
-  try {
-    await fetch(`${API_URL}/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(updates)
-    });
-  } catch (error) {
-    console.error('Fehler beim Aktualisieren des Todos:', error);
+  const index = allTodos.findIndex(t => t.id === id);
+  if (index !== -1) {
+    allTodos[index] = { ...allTodos[index], ...updates };
+    saveTodos();
   }
 }
 
 async function deleteTodoAPI(id) {
-  try {
-    await fetch(`${API_URL}/${id}`, {
-      method: 'DELETE'
-    });
-  } catch (error) {
-    console.error('Fehler beim Löschen des Todos:', error);
-  }
+  allTodos = allTodos.filter(t => t.id !== id);
+  saveTodos();
 }
 
 async function fetchTodoById(id) {
-  try {
-    const response = await fetch(`${API_URL}/${id}`);
-    if (!response.ok) throw new Error("Todo nicht gefunden");
-    const todo = await response.json();
-    return todo;
-  } catch (error) {
-    console.error('Fehler beim Laden des Todo-Details:', error);
-    return null;
-  }
+  return allTodos.find(t => t.id === id) || null;
 }
 
 // =======================

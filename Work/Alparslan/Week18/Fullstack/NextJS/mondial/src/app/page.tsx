@@ -1,113 +1,85 @@
-import Image from "next/image";
 import Link from "next/link";
+import { getAllCountries, formatPopulation } from "@/lib/db";
 
-export default function Home() {
+export default async function Home() {
+  const countries = await getAllCountries();
+  const totalPop = countries.reduce((sum, c) => sum + c.Population, 0);
+  const totalArea = countries.reduce((sum, c) => sum + c.Area, 0);
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
+    <div className="py-20">
+      {/* Hero */}
+      <section className="mb-20 text-center">
+        <h1 className="mb-4 text-5xl font-bold tracking-tight sm:text-6xl">
+          Explore the <span className="text-blue-500">World</span>
+        </h1>
+        <p className="mx-auto mb-10 max-w-xl text-lg text-gray-400">
+          Browse countries, capitals, populations and geographic data — powered by
+          Next.js 15 server components and an in-memory SQLite database.
+        </p>
 
-          <li>
-            <Link
-              href="/country"
-              className="text-blue-600 hover:underline text-base font-semibold"
-            >
-              View all countries
-            </Link>
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+        {/* Search */}
+        <form action="/country" method="GET" className="mx-auto max-w-md">
+          <div className="flex overflow-hidden rounded-xl border border-gray-700 bg-gray-900 focus-within:border-blue-500 transition">
+            <input
+              name="q"
+              type="text"
+              placeholder="Search countries or capitals…"
+              className="flex-1 bg-transparent px-5 py-3 text-white placeholder-gray-500 outline-none"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <button
+              type="submit"
+              className="bg-blue-600 px-6 font-medium text-white transition hover:bg-blue-500"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+      </section>
+
+      {/* Stats */}
+      <section className="mb-16 grid grid-cols-3 gap-4 text-center">
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
+          <p className="text-3xl font-bold text-blue-400">{countries.length}</p>
+          <p className="mt-1 text-sm text-gray-500">Countries</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
+          <p className="text-3xl font-bold text-blue-400">{formatPopulation(totalPop)}</p>
+          <p className="mt-1 text-sm text-gray-500">Total Population</p>
+        </div>
+        <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6">
+          <p className="text-3xl font-bold text-blue-400">{formatPopulation(totalArea)}</p>
+          <p className="mt-1 text-sm text-gray-500">km² Total Area</p>
+        </div>
+      </section>
+
+      {/* Featured Countries */}
+      <section>
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="text-2xl font-bold">Featured Countries</h2>
+          <Link href="/country" className="text-sm text-blue-500 hover:text-blue-400">
+            View all →
+          </Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {countries.slice(0, 6).map((country) => (
+            <Link
+              key={country.Code}
+              href={`/country/${country.Code}`}
+              className="group rounded-xl border border-gray-800 bg-gray-900/50 p-5 transition hover:border-blue-500/50 hover:bg-gray-800/50"
+            >
+              <h3 className="text-lg font-semibold text-white group-hover:text-blue-400 transition">
+                {country.Name}
+              </h3>
+              <p className="mt-1 text-sm text-gray-500">Capital: {country.Capital}</p>
+              <div className="mt-3 flex gap-4 text-xs text-gray-400">
+                <span>Pop: {formatPopulation(country.Population)}</span>
+                <span>Area: {new Intl.NumberFormat().format(country.Area)} km²</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
