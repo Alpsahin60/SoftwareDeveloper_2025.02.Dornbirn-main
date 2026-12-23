@@ -10,6 +10,6 @@
 | `Week14`, `Week15` | TypeScript, Express, EJS |
 | `Week16` bis `Week18` | React, Tailwind CSS, Next.js |
 
-Fremde Unterlagen, Bilder und Schriften sind nicht enthalten. Einzelne Seiten zeigen deshalb nur den Alternativtext oder eine einfache Darstellung. Projekte mit Datenbank erwarten die Zugangsdaten in einer lokalen `.env`-Datei.
+Fremde Unterlagen, Schriften und grosse Bilder sind nicht enthalten. Einzelne Seiten zeigen deshalb nur den Alternativtext oder eine einfache Darstellung. Projekte mit Datenbank erwarten die Zugangsdaten in einer lokalen `.env`-Datei.
 
 Aktuelle Arbeiten stehen auf meinem [Profil](https://github.com/Alpsahin60), zum Beispiel [devtask-manager](https://github.com/Alpsahin60/devtask-manager).
