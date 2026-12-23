@@ -1,6 +1,0 @@
-        User = Password
-        Memo =  a
-        Görkem = b
-        Alparslan = c
-
-        
