@@ -1,3 +1,18 @@
 **/.DS_Store
 .vscode/
 .idea/
+
+# Zugangsdaten und lokale Daten: nie committen
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials.json
+cookies*.txt
+*.sqlite
+*.sqlite3
+*.db
